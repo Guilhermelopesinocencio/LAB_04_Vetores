@@ -1,0 +1,45 @@
+public class VetorUtils {
+
+    // Construtor privado para evitar instanciamento
+    private VetorUtils() {}
+
+    // Método para soma de vetores
+    public static double[] soma(double[] vetorA, double[] vetorB) {
+        validarTamanho(vetorA, vetorB);
+
+        double[] resultado = new double[vetorA.length];
+        for (int i = 0; i < vetorA.length; i++) {
+            resultado[i] = vetorA[i] + vetorB[i];
+        }
+        return resultado;
+    }
+
+    // Método para subtração de vetores
+    public static double[] subtracao(double[] vetorA, double[] vetorB) {
+        validarTamanho(vetorA, vetorB);
+
+        double[] resultado = new double[vetorA.length];
+        for (int i = 0; i < vetorA.length; i++) {
+            resultado[i] = vetorA[i] - vetorB[i];
+        }
+        return resultado;
+    }
+
+    // Método para produto escalar de vetores
+    public static double produtoEscalar(double[] vetorA, double[] vetorB) {
+        validarTamanho(vetorA, vetorB);
+
+        double soma = 0;
+        for (int i = 0; i < vetorA.length; i++) {
+            soma += vetorA[i] * vetorB[i];
+        }
+        return soma;
+    }
+
+    // Método auxiliar para validar o tamanho dos vetores
+    private static void validarTamanho(double[] vetorA, double[] vetorB) {
+        if (vetorA.length != vetorB.length) {
+            throw new IllegalArgumentException("Os vetores devem ter o mesmo comprimento.");
+        }
+    }
+}
